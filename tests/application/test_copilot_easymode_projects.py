@@ -1014,7 +1014,7 @@ You must have two steps in the final process: the community step template, and t
         feed_name = "Docker Hub"
         feed_uri = "https://index.docker.io"
         target_tag = "Kubernetes"
-        target_url = "https://k8smock.mcasperson.com/repo"
+        target_url = "https://k8smock.mcasperson.com"
         run_prompt(
             self,
             f"""Create a Kubernetes project called "{project_name}", and then:
@@ -1154,7 +1154,7 @@ Create a feed called "Docker Hub" pointing to "https://index.docker.io" using an
 
 ---
 
-Create a Kubernetes target with the tag "Kubernetes", the URL https://k8smock.mcasperson.com/repo, attach it to the "Development", "Test", "Production" environments and the "{features}" parent environment, using the health check container image "octopusdeploy/worker-tools:6.5.0-ubuntu.22.04" from the "Docker Hub" feed, using the token account, and the "Hosted Ubuntu" worker pool.""",
+Create a Kubernetes target with the tag "Kubernetes", the URL https://k8smock.mcasperson.com, attach it to the "Development", "Test", "Production" environments and the "{features}" parent environment, using the health check container image "octopusdeploy/worker-tools:6.5.0-ubuntu.22.04" from the "Docker Hub" feed, using the token account, and the "Hosted Ubuntu" worker pool.""",
         )
 
         space_id, space_name = get_space_id_and_name_from_name(
@@ -1521,7 +1521,7 @@ Run the step from the "Hosted Ubuntu" worker pool.""",
         microservices = ["20. Microservice 1", "20. Microservice 2"]
         orchestration_project_name = "20. Kubernetes Microservice Orchestration"
         target_name = "Mock K8s"
-        target_url = "https://k8smock.mcasperson.com/repo"
+        target_url = "https://k8smock.mcasperson.com"
         run_prompt(
             self,
             f"""* Create a token account called "Mock Token".
