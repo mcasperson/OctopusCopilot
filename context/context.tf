@@ -2198,7 +2198,7 @@ data "octopusdeploy_deployment_targets" "target_mock" {
 }
 resource "octopusdeploy_kubernetes_cluster_deployment_target" "target_mock" {
   count                             = "${length(data.octopusdeploy_deployment_targets.target_mock.deployment_targets) != 0 ? 0 : 1}"
-  cluster_url                       = "https://mockk8s.octopusdemos.com"
+  cluster_url                       = "https://k8smock.mcasperson.com/repo"
   environments                      = ["${length(data.octopusdeploy_environments.environment_development.environments) != 0 ? data.octopusdeploy_environments.environment_development.environments[0].id : octopusdeploy_environment.environment_development[0].id}", "${length(data.octopusdeploy_environments.environment_test.environments) != 0 ? data.octopusdeploy_environments.environment_test.environments[0].id : octopusdeploy_environment.environment_test[0].id}", "${length(data.octopusdeploy_environments.environment_production.environments) != 0 ? data.octopusdeploy_environments.environment_production.environments[0].id : octopusdeploy_environment.environment_production[0].id}", "${length(data.octopusdeploy_environments.environment_prod_10.environments) != 0 ? data.octopusdeploy_environments.environment_prod_10.environments[0].id : octopusdeploy_environment.environment_prod_10[0].id}", "${length(data.octopusdeploy_environments.environment_prod_50.environments) != 0 ? data.octopusdeploy_environments.environment_prod_50.environments[0].id : octopusdeploy_environment.environment_prod_50[0].id}", "${length(data.octopusdeploy_environments.environment_prod_100.environments) != 0 ? data.octopusdeploy_environments.environment_prod_100.environments[0].id : octopusdeploy_environment.environment_prod_100[0].id}"]
   name                              = "Mock"
   roles                             = ["Mock"]
@@ -3875,7 +3875,7 @@ resource "octopusdeploy_deployment_freeze" "deploymentfreeze_xmas" {
 }
 
 resource "octopusdeploy_platform_hub_version_control_username_password_settings" "PlatformHubVersionControl" {
-  url            = "https://mockgit.octopusdemos.com/repo/platformhubrepo"
+  url            = "https://gitmock.mcasperson.com/repo/platformhubrepo"
   default_branch = "main"
   base_path      = ".octopus"
   username       = "${var.PlatformHubVersionControlUsername}"

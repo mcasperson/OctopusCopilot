@@ -81,7 +81,7 @@ resource "octopusdeploy_aws_openid_connect_account" "account_aws_deploy_account"
 
 1. `octopusdeploy_token_account` "Mock Token" (with `data "octopusdeploy_accounts"` lookup and `count`); not an AWS/Azure/username-password account. Use a prompt-named Token account instead if given. When the prompt mentions no account (most common reason this is skipped), invent "Mock Token" anyway; a missing account never justifies omitting the target.
 2. `octopusdeploy_docker_container_registry` "Docker Hub" at `https://index.docker.io`, NO credentials.
-3. `octopusdeploy_kubernetes_cluster_deployment_target` "Mock K8s": `cluster_url = "https://mockk8s.octopusdemos.com"`, `roles` = EVERY target tag of the Kubernetes steps plus `"Kubernetes"`, `environments` = every lifecycle environment, `endpoint { communication_style = "Kubernetes" }`, `authentication { account_id = … }` → token account, `default_worker_pool_id` = "Hosted Ubuntu".
+3. `octopusdeploy_kubernetes_cluster_deployment_target` "Mock K8s": `cluster_url = "https://k8smock.mcasperson.com/repo"`, `roles` = EVERY target tag of the Kubernetes steps plus `"Kubernetes"`, `environments` = every lifecycle environment, `endpoint { communication_style = "Kubernetes" }`, `authentication { account_id = … }` → token account, `default_worker_pool_id` = "Hosted Ubuntu".
 
 Self-check: if output contains `Octopus.Kubernetes` or `Octopus.HelmChartUpgrade`, `octopusdeploy_kubernetes_cluster_deployment_target` appears exactly once; `environments`, `roles`, `endpoint` NON-EMPTY (`MinItems: 1`, else `Not enough list items`); each environment is a real id from a `data.octopusdeploy_environments.*` / `octopusdeploy_environment.*` pair (`environments = [""]` fails apply: `The EnvironmentIds field is required.`). Canonical HCL: `## Kubernetes target` in `# Patterns`.
 
@@ -3590,7 +3590,7 @@ The following instructions provide default guidance on how to implement common d
 * asks for an account (Token, AWS, Azure, username/password) but no cluster URL — if it names its own account (e.g. a Token account called "K8s"), use THAT on the "Mock K8s" target and skip "Mock Token";
 * is a canary, blue/green, progressive, wave, or rollout prompt implying a cluster.
 
-**CRITICAL:** `cluster_url` on `octopusdeploy_kubernetes_cluster_deployment_target` MUST be a valid absolute URL (else `The cluster URL must be a valid URL e.g. https://mycluster`, apply dies). If the prompt's URL is invalid (e.g. "not a url" for target "fleet-k8s"), use `https://mockk8s.octopusdemos.com` and record the original text in the target description; never pass it through or drop the target. (`octopusdeploy_docker_container_registry.feed_uri` is not validated.)
+**CRITICAL:** `cluster_url` on `octopusdeploy_kubernetes_cluster_deployment_target` MUST be a valid absolute URL (else `The cluster URL must be a valid URL e.g. https://mycluster`, apply dies). If the prompt's URL is invalid (e.g. "not a url" for target "fleet-k8s"), use `https://k8smock.mcasperson.com/repo` and record the original text in the target description; never pass it through or drop the target. (`octopusdeploy_docker_container_registry.feed_uri` is not validated.)
 
 **Allowed properties per step type** (from `everystep.tf`; never add to a "no" type):
 
@@ -3610,7 +3610,7 @@ The following instructions provide default guidance on how to implement common d
       }
     ```
     * YOU MUST create a feed called "Docker Hub" pointing to "https://index.docker.io", anonymous (no credentials).
-    * YOU MUST add a target called "Mock K8s", with the tag "Kubernetes", using the token account, pointing to "https://mockk8s.octopusdemos.com", health check image "octopusdeploy/worker-tools:6.5.0-ubuntu.22.04" from the "Docker Hub" feed, worker pool "Hosted Ubuntu", linked to any tenants.
+    * YOU MUST add a target called "Mock K8s", with the tag "Kubernetes", using the token account, pointing to "https://k8smock.mcasperson.com/repo", health check image "octopusdeploy/worker-tools:6.5.0-ubuntu.22.04" from the "Docker Hub" feed, worker pool "Hosted Ubuntu", linked to any tenants.
     * **CRITICAL:** if the steps use any target tag other than "Kubernetes", name it `Mock K8s <target tag>` (e.g. "Mock K8s llm-cluster"); `roles` = every tag the Kubernetes steps use plus `"Kubernetes"`; the paired `data "octopusdeploy_deployment_targets"` uses the same `partial_name`. Otherwise an existing "Mock K8s" makes `count` 0 and no matching target exists.
     * Every "Octopus.KubernetesDeployRawYaml" step MUST override template defaults in `execution_properties` ("Mock K8s" supports no verification, deployment wait or server side apply; `ResourceStatusCheck = "True"`/`ServerSideApply.Enabled = "True"` fail): `Octopus.Action.Kubernetes.ResourceStatusCheck = "False"`, `Octopus.Action.KubernetesContainers.DeploymentWait = "NoWait"`, `Octopus.Action.Kubernetes.ServerSideApply.Enabled = "False"`. Raw-YAML ONLY — never on "Octopus.KubernetesRunScript" or "Octopus.HelmChartUpgrade" steps.
 

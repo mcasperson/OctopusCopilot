@@ -318,7 +318,7 @@ resource "octopusdeploy_process_step" "process_step_commit_to_git_commit_to_git"
   condition             = "Success"
   environments          = null
   excluded_environments = null
-  git_dependencies      = { InputGit-1 = { default_branch = "main", file_path_filters = null, git_credential_id = "${length(data.octopusdeploy_git_credentials.gitcredential_mock.git_credentials) != 0 ? data.octopusdeploy_git_credentials.gitcredential_mock.git_credentials[0].id : octopusdeploy_git_credential.gitcredential_mock[0].id}", git_credential_type = "Library", github_connection_id = "", repository_uri = "https://mockgit.octopusdemos.com/repo/gittemplate" } }
+  git_dependencies      = { InputGit-1 = { default_branch = "main", file_path_filters = null, git_credential_id = "${length(data.octopusdeploy_git_credentials.gitcredential_mock.git_credentials) != 0 ? data.octopusdeploy_git_credentials.gitcredential_mock.git_credentials[0].id : octopusdeploy_git_credential.gitcredential_mock[0].id}", git_credential_type = "Library", github_connection_id = "", repository_uri = "https://gitmock.mcasperson.com/repo/gittemplate" } }
   package_requirement   = "LetOctopusDecide"
   slug                  = "commit-to-git"
   start_trigger         = "StartAfterPrevious"
@@ -339,7 +339,7 @@ resource "octopusdeploy_process_step" "process_step_commit_to_git_commit_to_git"
                 },
         ])
         "Octopus.Action.Git.TargetRepositoryCredentialType" = "Library"
-        "Octopus.Action.Git.TargetRepositoryUrl" = "https://mockgit.octopusdemos.com/repo/gittemplate"
+        "Octopus.Action.Git.TargetRepositoryUrl" = "https://gitmock.mcasperson.com/repo/gittemplate"
         "Octopus.Action.Git.CommitMessageDescription" = <<EOT
 Project: #{Octopus.Project.Slug}
 Environment: #{Octopus.Environment.Slug}#{if Octopus.Deployment.Tenant.Slug }

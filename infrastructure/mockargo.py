@@ -49,7 +49,7 @@ def create_mock_argocd_gateway(
                     "namespace": "argocd",
                     "destination_server": "https://kubernetes.default.svc",
                     "destination_namespace": app_detail["destination_namespace"],
-                    "repo_url": "https://mockgit.octopusdemos.com/repo/argocd",
+                    "repo_url": "https://gitmock.mcasperson.com/repo/argocd",
                     "path": app_detail["path"],
                     "sync_status": "Synced",
                     "health_status": "Healthy",
