@@ -22,6 +22,8 @@ def save_mockgit_user(username, password):
 
         api = os.getenv("MOCKGIT_API_URL") + "/api/credentials"
 
+        logger.info(f"Saving user {username} to mock git service at {api}")
+
         body = {
             "data": {
                 "type": "credentials",
